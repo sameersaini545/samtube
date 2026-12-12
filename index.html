@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>SamTube</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0b0b0e;color:#f4f4f6;font-family:system-ui,sans-serif;padding-bottom:70px}
+.top{display:flex;align-items:center;gap:8px;padding:14px 16px 8px;position:sticky;top:0;background:#0b0b0e;z-index:5}
+.dot{width:11px;height:11px;border-radius:3px;background:#ff2e4d}
+.logo{font-size:20px;font-weight:700}.logo span{color:#ff2e4d}
+.pill{margin-left:auto;background:#1d1d22;border:1px solid #ffc93c66;color:#ffc93c;font-size:11px;padding:6px 12px;border-radius:99px;font-weight:600}
+.pill.on{background:#ffc93c;color:#1a1200}
+#q{width:calc(100% - 32px);margin:4px 16px;background:#141419;border:1px solid #24242b;color:#fff;border-radius:12px;padding:11px 14px;font-size:13px;outline:none}
+#q::placeholder{color:#6d6d78}
+.chips{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:#17171c;border:1px solid #24242b;color:#c9c9d2;font-size:12px;padding:6px 13px;border-radius:99px}
+.chip.on{background:#ff2e4d;border-color:#ff2e4d;color:#fff;font-weight:600}
+.ad{margin:0 16px 12px;background:#151519;border:1px solid #24242b;border-radius:12px;padding:9px 11px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:#b6b6c0}
+.ad b{background:#ffc93c;color:#241a00;font-size:9px;padding:2px 5px;border-radius:4px}
+.ad button{margin-left:auto;background:#ff2e4d;border:0;color:#fff;font-size:11px;padding:5px 11px;border-radius:99px;font-weight:600}
+#feed{padding:0 16px;display:flex;flex-direction:column;gap:18px}
+.card .th{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#17171c}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.tm{position:absolute;right:6px;bottom:6px;background:#000c;color:#fff;font-size:10px;padding:2px 5px;border-radius:4px}
+.lk{position:absolute;left:6px;top:6px;background:#ffc93c;color:#231900;font-size:9px;font-weight:700;padding:3px 7px;border-radius:5px;display:none}
+.card.locked .lk{display:block}
+.mt{display:flex;gap:10px;padding-top:9px}
+.av{width:31px;height:31px;border-radius:99px;background:#2a2a33;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.t{font-size:13.5px;font-weight:600;line-height:1.35}
+.s{font-size:11.5px;color:#8b8b96;margin-top:3px}
+.dl{margin-left:auto;background:#17171c;border:1px solid #26262e;color:#c8c8d2;width:30px;height:30px;border-radius:99px;font-size:14px;flex:none}
+#view{display:none;padding-bottom:20px}
+#view.on{display:block}
+#feed.hide,#homeTop.hide,#chips.hide,#adbox.hide{display:none}
+.ptop{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.back{background:#17171c;border:0;color:#fff;width:32px;height:32px;border-radius:99px;font-size:18px}
+.pbox{aspect-ratio:16/9;background:#000;margin:0 14px;border-radius:12px;overflow:hidden}
+.pbox iframe{width:100%;height:100%;border:0;display:block}
+.pm{padding:12px 16px 4px}.pn{font-size:14px;font-weight:600}
+.ps{font-size:11.5px;color:#8b8b96;margin-top:4px}
+.row{display:flex;gap:8px;padding:10px 16px}
+.btn{font-family:inherit;border-radius:11px;font-size:12px;padding:10px 14px;border:1px solid #2a2a33;background:#17171c;color:#dcdce4;font-weight:500}
+.btn.p{background:#ff2e4d;border-color:#ff2e4d;color:#fff;font-weight:600}
+.btn.g{background:#ffc93c;border-color:#ffc93c;color:#231900;font-weight:700}
+.full{display:block;width:100%;padding:14px;font-size:14px;text-align:center}
+.hero{text-align:center;padding:8px 16px 14px}
+.cr{width:52px;height:52px;margin:0 auto 10px;border-radius:16px;background:#ffd75e;color:#2a1c00;font-size:24px;display:grid;place-items:center}
+.hero h2{font-size:19px;margin:0 0 4px}.hero p{font-size:12px;color:#93939e;margin:0}
+.pr{margin-top:10px;font-size:12px;color:#93939e}.pr b{font-size:26px;color:#ffc93c}
+.bl{list-style:none;padding:0 16px;margin:0 0 14px}
+.bl li{font-size:12.5px;color:#cfcfd8;padding:5px 0}
+.bl li:before{content:"✓ ";color:#57d97b;font-weight:700}
+.pc{margin:0 16px;background:#101014;border:1px solid #24242b;border-radius:16px;padding:14px}
+.pc .h{font-size:12px;color:#93939e;margin-bottom:8px}
+.upi{display:flex;align-items:center;gap:8px;background:#17171c;border:1px dashed #3a3a44;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:600}
+.upi button{margin-left:auto;background:#ff2e4d;border:0;color:#fff;font-size:11px;padding:5px 10px;border-radius:7px;font-weight:600}
+.qr{text-align:center;margin:14px 0}.qr img{width:150px;height:150px;background:#fff;border-radius:10px;padding:7px}
+.qr div{font-size:10.5px;color:#7d7d88;margin-top:6px}
+#utr{width:100%;background:#17171c;border:1px solid #2a2a33;color:#fff;border-radius:10px;padding:12px;font-size:12px;outline:none;margin:12px 0 10px}
+#utr::placeholder{color:#6d6d78}
+.tiny{font-size:10.5px;color:#7d7d88;margin-top:10px;line-height:1.5;text-align:center}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e0e12;border-top:1px solid #1e1e25;padding:9px 0 12px}
+.nav button{flex:1;background:0;border:0;color:#6f6f7a;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button span{font-size:9.5px}.nav button.on{color:#ff2e4d}
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:40}
+.sheet.on{display:flex}
+.sh{width:100%;background:#121217;border-radius:20px 20px 0 0;padding:16px;max-height:80%;overflow:auto}
+.sh h3{font-size:14px;margin:0 0 4px}.sh .ss{font-size:11.5px;color:#8b8b96;margin-bottom:12px}
+.qo{display:flex;justify-content:space-between;background:#17171c;border:1px solid #26262e;border-radius:10px;padding:12px 13px;margin-bottom:8px;font-size:12.5px}
+.qo small{color:#7d7d88;font-size:10.5px}
+.bar{height:5px;background:#26262e;border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;width:0;background:#ff2e4d;transition:width .2s}
+.pt2{font-size:11px;color:#93939e;text-align:center}
+.empty{text-align:center;color:#6f6f7a;font-size:12.5px;padding:50px 20px;line-height:1.7}
+#toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,14px);background:#f4f4f6;color:#0b0b0e;font-size:11.5px;font-weight:600;padding:9px 15px;border-radius:99px;opacity:0;transition:.2s;z-index:60;max-width:82%;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.di{display:flex;gap:10px;align-items:center;background:#121216;border:1px solid #22222a;border-radius:12px;padding:9px;margin:0 16px 10px}
+.di img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:7px}
+.di .n{font-size:12px;font-weight:500}.di .d{font-size:10.5px;color:#7d7d88;margin-top:3px}
+</style>
+</head>
+<body>
+
+<div id="homeTop" class="top">
+  <div class="dot"></div><div class="logo">Sam<span>Tube</span></div>
+  <div class="pill" id="pill" onclick="go('prem')">Premium</div>
+</div>
+<input id="q" placeholder="Video search karo..." oninput="feed()">
+<div class="chips" id="chips"></div>
+<div id="adbox" class="ad"><b>AD</b>Premium lo — sab ads hat jayenge, ₹49 / 3 mahine<button onclick="go('prem')">Lo</button></div>
+<div id="feed"></div>
+
+<div id="view"></div>
+<div id="dls" style="display:none"></div>
+
+<div class="nav">
+  <button id="n1" class="on" onclick="home()">▤<span>Home</span></button>
+  <button id="n2" onclick="dls()">⤓<span>Downloads</span></button>
+  <button id="n3" onclick="go('prem')">★<span>Premium</span></button>
+</div>
+
+<div class="sheet" id="sheet" onclick="if(event.target.id==='sheet')shut()"><div class="sh" id="sh"></div></div>
+<div id="toast"></div>
+
+<script>
+var UPI="8168873393@fam", PRICE=49, cat="Sab", cur=null;
+var V=[
+["dQw4w9WgXcQ","Never Gonna Give You Up","Rick Astley","Music","3:33","1.6B",0],
+["kJQP7kiw5Fk","Despacito","Luis Fonsi","Music","4:42","8.5B",0],
+["JGwWNGJdvx8","Shape of You","Ed Sheeran","Music","4:24","6.1B",0],
+["9bZkp7q19f0","Gangnam Style","PSY","Trending","4:13","5.2B",0],
+["OPf0YbXqDm0","Uptown Funk","Mark Ronson","Music","4:31","4.9B",1],
+["RgKAFK5djSk","See You Again","Wiz Khalifa","Trending","3:58","6.3B",1],
+["fJ9rUzIMcZQ","Bohemian Rhapsody","Queen","Music","5:59","1.9B",0],
+["hTWKbfoikeg","Smells Like Teen Spirit","Nirvana","Music","5:01","1.8B",1],
+["jfKfPfyJRdk","Lofi hip hop radio","Lofi Girl","Lo-Fi","LIVE","480M",0],
+["7wtfhzwyrcc","Believer","Imagine Dragons","Motivation","3:37","2.9B",1],
+["pRpeEdMmmQ0","Waka Waka","Shakira","Trending","3:31","3.9B",1],
+["2Vv-BfVoq4g","Perfect","Ed Sheeran","Lo-Fi","4:40","3.5B",0]
+];
+var CATS=["Sab","Trending","Music","Lo-Fi","Motivation"];
+
+function prem(){try{return JSON.parse(localStorage.getItem("st_prem")||"null")}catch(e){return null}}
+function on(){var p=prem();return !!(p&&p.exp>Date.now())}
+function left(){var p=prem();return p?Math.max(0,Math.ceil((p.exp-Date.now())/864e5)):0}
+
+function paint(){
+  var p=document.getElementById("pill");
+  if(on()){p.textContent="★ "+left()+"d";p.className="pill on"}else{p.textContent="Premium";p.className="pill"}
+  document.getElementById("adbox").style.display=on()?"none":"flex";
+}
+function chips(){
+  document.getElementById("chips").innerHTML=CATS.map(function(c){
+    return '<div class="chip '+(c==cat?'on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</div>'}).join("");
+}
+function setCat(c){cat=c;chips();feed()}
+
+function feed(){
+  var q=(document.getElementById("q").value||"").toLowerCase();
+  var list=V.filter(function(v){return (cat=="Sab"||v[3]==cat)&&(!q||v[1].toLowerCase().indexOf(q)>-1||v[2].toLowerCase().indexOf(q)>-1)});
+  var f=document.getElementById("feed");
+  if(!list.length){f.innerHTML='<div class="empty">Kuch nahi mila bhai.</div>';return}
+  f.innerHTML=list.map(function(v){
+    var lock=(!on()&&v[6])?"locked":"";
+    return '<div class="card '+lock+'" onclick="play(\''+v[0]+'\')"><div class="th">'+
+      '<img src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span class="lk">PREMIUM</span><span class="tm">'+v[4]+'</span></div>'+
+      '<div class="mt"><div class="av">'+v[2][0]+'</div><div style="flex:1"><div class="t">'+v[1]+'</div><div class="s">'+v[2]+' · '+v[5]+' views</div></div>'+
+      '<button class="dl" onclick="event.stopPropagation();ask(\''+v[0]+'\')">⤓</button></div></div>';
+  }).join("");
+}
+
+function play(id){
+  cur=V.filter(function(v){return v[0]==id})[0];
+  document.getElementById("homeTop").className="top hide";
+  document.getElementById("q").style.display="none";
+  document.getElementById("chips").className="chips hide";
+  document.getElementById("adbox").className="ad hide";
+  document.getElementById("feed").className="hide";
+  var v=document.getElementById("view");v.className="on";
+  v.innerHTML='<div class="ptop"><button class="back" onclick="home()">‹</button><span style="font-size:13px">Chal raha hai</span></div>'+
+    '<div class="pbox"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe></div>'+
+    '<div class="pm"><div class="pn">'+cur[1]+'</div><div class="ps">'+cur[2]+' · '+cur[5]+' views</div></div>'+
+    '<div class="row"><button class="btn" onclick="ask(\''+id+'\')">⤓ Download</button>'+
+    '<button class="btn" onclick="toast(\'Save ho gaya\')">+ Save</button></div>';
+  window.scrollTo(0,0);
+}
+function home(){
+  document.getElementById("view").className="";
+  document.getElementById("view").innerHTML="";
+  document.getElementById("homeTop").className="top";
+  document.getElementById("q").style.display="block";
+  document.getElementById("chips").className="chips";
+  document.getElementById("adbox").className="ad";
+  document.getElementById("feed").className="";
+  document.getElementById("dls").style.display="none";
+  nav(1);paint();feed();
+}
+
+function ask(id){
+  var v=V.filter(function(x){return x[0]==id})[0];
+  if(!on()){openSheet('<h3>Download locked</h3><div class="ss">'+v[1]+'</div>'+
+    '<div class="bl" style="padding:0"><li>₹49 me poore 3 mahine unlimited</li><li>1080p tak download</li><li>Saath me ad-free</li></div>'+
+    '<button class="btn g full" onclick="shut();go(\'prem\')">₹49 dekar unlock karo</button>');return}
+  openSheet('<h3>Quality chuno</h3><div class="ss">'+v[1]+'</div>'+
+    [["1080p","~120 MB"],["720p","~62 MB"],["480p","~28 MB"]].map(function(q){
+      return '<div class="qo" onclick="dlStart(\''+id+'\',\''+q[0]+'\',\''+q[1]+'\')"><span>'+q[0]+'</span><small>'+q[1]+'</small></div>'}).join(""));
+}
+
+function dlStart(id,q,size){
+  var v=V.filter(function(x){return x[0]==id})[0];
+  document.getElementById("sh").innerHTML='<h3>Download ho raha hai...</h3><div class="ss">'+v[1]+' · '+q+'</div><div class="bar"><i id="pb"></i></div><div class="pt2" id="pct">0%</div>';
+  var p=0;
+  var t=setInterval(function(){
+    p+=Math.random()*18+7;
+    if(p>=100){p=100;clearInterval(t);
+      document.getElementById("pct").textContent="Complete";
+      var d=JSON.parse(localStorage.getItem("st_dl")||"[]");
+      d.unshift([id,v[1],q,size]);localStorage.setItem("st_dl",JSON.stringify(d.slice(0,40)));
+      setTimeout(function(){shut();toast("Download complete")},500);return}
+    document.getElementById("pb").style.width=p+"%";
+    document.getElementById("pct").textContent=Math.floor(p)+"%";
+  },250);
+}
+
+function dls(){
+  home();nav(2);
+  document.getElementById("feed").style.display="none";
+  document.getElementById("chips").style.display="none";
+  var d=JSON.parse(localStorage.getItem("st_dl")||"[]");
+  var box=document.getElementById("dls");box.style.display="block";
+  box.innerHTML='<div class="ptop"><b style="font-size:14px">Downloads</b></div>'+
+    (d.length?d.map(function(x){
+      return '<div class="di"><img src="https://i.ytimg.com/vi/'+x[0]+'/mqdefault.jpg"><div style="flex:1"><div class="n">'+x[1]+'</div><div class="d">'+x[2]+' · '+x[3]+'</div></div></div>'
+    }).join(""):'<div class="empty">Kuch download nahi hai.<br>Video kholo aur ⤓ dabao.</div>');
+}
+
+function go(w){
+  if(w=="prem"){
+    home();
+    document.getElementById("feed").style.display="none";
+    document.getElementById("chips").style.display="none";
+    document.getElementById("adbox").style.display="none";
+    var v=document.getElementById("view");v.className="on";
+    var active=on();
+    v.innerHTML='<div class="ptop"><button class="back" onclick="home()">‹</button><b style="font-size:14px">SamTube Premium</b></div>'+
+    '<div class="hero"><div class="cr">★</div><h2>Ad-free SamTube</h2><p>Ek baar pay karo, 3 mahine tension free</p><div class="pr"><b>₹49</b>/ 3 mahine</div></div>'+
+    '<ul class="bl"><li>Zero ads</li><li>Unlimited download 1080p tak</li><li>Background play</li><li>Sirf ₹16.3 per month</li></ul>'+
+    (active?'<div class="pc" style="text-align:center"><div style="font-size:26px;color:#ffc93c">★</div><b>Premium active hai</b><div class="tiny">'+left()+' din baaki</div><button class="btn full" style="margin-top:12px" onclick="localStorage.removeItem(\'st_prem\');go(\'prem\')">Cancel (demo)</button></div>'
+    :'<div class="pc"><div class="h">UPI se pay karo</div><div class="upi">'+UPI+'<button onclick="copyUpi()">Copy</button></div>'+
+    '<div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data='+encodeURIComponent("upi://pay?pa="+UPI+"&pn=SamTube&am="+PRICE+"&cu=INR&tn=SamTube%20Premium")+'"><div>GPay / PhonePe / Paytm se scan karo</div></div>'+
+    '<input id="utr" inputmode="numeric" maxlength="12" placeholder="12-digit UTR / Ref no.">'+
+    '<button class="btn g full" onclick="verify()">Verify karke unlock karo</button>'+
+    '<div class="tiny">Payment seedha <b>'+UPI+'</b> par jaayegi. Verify hone par 90 din ka access on.</div></div>');
+    window.scrollTo(0,0);
+  }
+}
+
+function copyUpi(){
+  if(navigator.clipboard){navigator.clipboard.writeText(UPI);toast("UPI ID copy ho gayi")}else toast(UPI);
+}
+function verify(){
+  var e=document.getElementById("utr"),v=(e.value||"").replace(/\D/g,"");
+  if(v.length!=12){e.focus();toast("12 digit UTR daalo");return}
+  localStorage.setItem("st_prem",JSON.stringify({exp:Date.now()+7776e6,utr:v}));
+  paint();feed();go("prem");toast("Premium 90 din ke liye ON!");
+}
+
+function openSheet(h){document.getElementById("sh").innerHTML=h;document.getElementById("sheet").className="sheet on"}
+function shut(){document.getElementById("sheet").className="sheet"}
+function nav(n){[1,2,3].forEach(function(i){document.getElementById("n"+i).className=(i==n?"on":"")})}
+var tt;
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.className="on";clearTimeout(tt);tt=setTimeout(function(){t.className=""},2000)}
+
+chips();feed();paint();
+</script>
+</body>
+</html>
